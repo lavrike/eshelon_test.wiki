@@ -20,18 +20,18 @@ Consumer - программа-обработчик, которая забира�
 
 **Добавить задание.** Задачи складывают в очередь Producer’ы. Все задачи попадают в отдельное файловое хранилище. Это гарантирует сохранность задания.  Очередь отправляет сообщение о статусе добавления задания.
 
-namespace Kontur.Echelon
-{
-    public enum EchelonPutResult
-    {
-        Success = 0,
-        ConflictingId = 1,
-        IncorrectArguments = 2,
-        ServiceUnavailable = 3,
-        Unauthenticated = 4,
-        UnknownError = 5
-    }
-}
+`namespace Kontur.Echelon`
+`{`
+    `public enum EchelonPutResult`
+    `{`
+        `Success = 0,`
+        `ConflictingId = 1,`
+        `IncorrectArguments = 2,`
+        `ServiceUnavailable = 3,`
+        `Unauthenticated = 4,`
+        `UnknownError = 5`
+    `}`
+`}`
 
 В запросе на добавление может быть несколько заданий. Если хоть одно не может быть добавлено в очередь, то операция провалится целиком - все задания не будут добавлены.
 У каждого задания есть параметры id, type, content(ключ-значение из словаря). Заданиям можно назначать приоритеты (priority), если они работают в рамках типов. 
@@ -65,16 +65,16 @@ public EchelonTaskOptions(
 
 **Взять задание.** Из очереди задачи забирают consumer’ы. После выполнения задания Consumer отправляется очереди сообщение о выполненном задании (Acknowledge). 
 
-namespace Kontur.Echelon
-{
-   public enum EchelonAcknowledgeResult
-   {
-       Success = 0,
-       ServiceUnavailable = 1,
-       Unauthenticated = 2,
-       UnknownError = 3
-   }
-}
+`namespace Kontur.Echelon`
+`{`
+   `public enum EchelonAcknowledgeResult`
+   `{`
+       `Success = 0,`
+       `ServiceUnavailable = 1,`
+       `Unauthenticated = 2,`
+       `UnknownError = 3`
+   `}`
+`}`
 
 Если Consumer не успевает отправить сообщение, то задание снова может стать доступным, и его может взять другой Consumer. Чтобы этого не произошло, Consumer должен отправить уведомление в течение определенного времени. Время можно указать в значении параметра retryDelaySeconds.
 
