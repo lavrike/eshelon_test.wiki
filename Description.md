@@ -62,16 +62,11 @@ public EchelonTaskOptions(
 
 **Взять задание.** Из очереди задачи забирают consumer’ы. После выполнения задания Consumer отправляется очереди сообщение о выполненном задании (Acknowledge). 
 
-`namespace Kontur.Echelon`
-`{`
-   `public enum EchelonAcknowledgeResult`
-   `{`
        `Success = 0,`
        `ServiceUnavailable = 1,`
        `Unauthenticated = 2,`
        `UnknownError = 3`
-   `}`
-`}`
+
 
 Если Consumer не успевает отправить сообщение, то задание снова может стать доступным, и его может взять другой Consumer. Чтобы этого не произошло, Consumer должен отправить уведомление в течение определенного времени. Время можно указать в значении параметра retryDelaySeconds.
 
